@@ -1,6 +1,6 @@
 # Personal website — valmeida.com
 
-Personal website of Vinicius Almeida: about/trajectory, research projects,
+Personal website of Vinicius Almeida: about/trajectory, projects,
 publications, and a blog. Built with [Astro](https://astro.build) + Tailwind CSS,
 deployed to GitHub Pages.
 
@@ -11,7 +11,7 @@ Content is plain Markdown — **to publish, add a file and push.**
 | Type | Add a file to | Template |
 |---|---|---|
 | Blog post | `src/content/blog/` | `templates/blog-post.md` |
-| Research project | `src/content/research/` | `templates/research-project.md` |
+| Project | `src/content/projects/` | `templates/project.md` |
 | Publication | `src/content/publications/` | `templates/publication.md` |
 
 1. Copy the matching template into the collection folder and rename it — the

@@ -8,7 +8,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-const featured = (await getCollection("research", ({ data }) => data.featured))
+const featured = (await getCollection("projects", ({ data }) => data.featured))
   .sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf())
   .slice(0, 3);
 
@@ -42,16 +42,16 @@ const selectedPubs = (
       <section class="mb-14">
         <div class="mb-4 flex items-baseline justify-between">
           <h2 class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
-            Featured research
+            Featured projects
           </h2>
-          <a href="/research" class="text-sm text-blue-600 hover:underline dark:text-blue-400">
-            All research →
+          <a href="/projects" class="text-sm text-blue-600 hover:underline dark:text-blue-400">
+            All projects →
           </a>
         </div>
         <ul class="grid gap-4 sm:grid-cols-2">
           {featured.map((project) => (
             <li class="rounded-lg border border-zinc-200 p-4 transition hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700">
-              <a href={`/research/${project.id}`} class="block">
+              <a href={`/projects/${project.id}`} class="block">
                 <h3 class="font-medium text-zinc-900 dark:text-zinc-100">
                   {project.data.title}
                 </h3>

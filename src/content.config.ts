@@ -16,9 +16,9 @@ const blog = defineCollection({
     }),
 });
 
-// Research projects — one Markdown/MDX file per project in src/content/research/
-const research = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/research" }),
+// Projects — one Markdown/MDX file per project in src/content/projects/
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -64,4 +64,4 @@ const publications = defineCollection({
   }),
 });
 
-export const collections = { blog, research, publications };
+export const collections = { blog, projects, publications };

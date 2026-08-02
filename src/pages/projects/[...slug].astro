@@ -4,7 +4,7 @@ import type { GetStaticPaths } from "astro";
 import ProjectLayout from "@/layouts/ProjectLayout.astro";
 
 export const getStaticPaths = (async () => {
-  const projects = await getCollection("research");
+  const projects = await getCollection("projects");
   return projects.map((project) => ({
     params: { slug: project.id },
     props: { project },

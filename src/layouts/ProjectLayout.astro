@@ -6,7 +6,7 @@ import FormattedDate from "@/components/FormattedDate.astro";
 import TagList from "@/components/TagList.astro";
 
 interface Props {
-  project: CollectionEntry<"research">;
+  project: CollectionEntry<"projects">;
 }
 
 const { project } = Astro.props;
@@ -79,8 +79,8 @@ const statusStyles: Record<string, string> = {
   </article>
 
   <div class="mt-12 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-    <a href="/research" class="text-sm text-blue-600 hover:underline dark:text-blue-400">
-      ← Back to all research
+    <a href="/projects" class="text-sm text-blue-600 hover:underline dark:text-blue-400">
+      ← Back to all projects
     </a>
   </div>
 </BaseLayout>
