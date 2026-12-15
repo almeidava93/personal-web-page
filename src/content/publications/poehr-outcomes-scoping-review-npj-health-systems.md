@@ -1,0 +1,38 @@
+---
+title: "Problem-oriented electronic health records and their outcomes: a scoping review"
+authors:
+  - "Vinicius Anjos de Almeida"
+  - "Sıdıka Ece Yokuş"
+  - "Sandra León-Herrera"
+  - "Henrique Teruo Arai"
+  - "Mariela Zaros Galana"
+  - "Vinicius Jobim Fischer"
+  - "Ileana Gefaell-Larrondo"
+  - "Marta Sánchez-Castro"
+  - "Inês da Silva e Pereira"
+  - "Edmond Li"
+  - "Maria Angeliki S. Pavlou"
+  - "Karina Janoti dos Santos"
+  - "Ana Clara Campanelli Nobrega"
+  - "Lucas Magalhães Moreira"
+  - "Mariana Passos de Souza"
+  - "Thiago Edi Landim Lopes"
+  - "Lucas Bastos Marcondes Machado"
+  - "Nicolle Taissun"
+  - "Aline de Souza Oliveira"
+  - "János Valery Gyuricza"
+  - "Ana Luisa Neves"
+  - "Pramendra Prasad Gupta"
+  - "Steven van de Vijver"
+  - "Jan De Maeseneer"
+  - "Kees van Boven"
+  - "Raquel Gómez-Bravo"
+  - "Luis Fernandez Lopez"
+venue: "npj Health Systems 3, 107"
+year: 2026
+month: 11
+type: "paper"
+featured: true
+doi: "10.1038/s44401-026-00123-x"
+url: "https://www.nature.com/articles/s44401-026-00123-x"
+---
