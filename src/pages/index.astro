@@ -5,7 +5,7 @@ import FormattedDate from "@/components/FormattedDate.astro";
 import { Image } from "astro:assets";
 import TagList from "@/components/TagList.astro";
 import portrait from "@/assets/vinicius-almeida.jpg";
-import { SITE, SOCIAL_LINKS, SKILLS } from "@/consts";
+import { SITE, SOCIAL_LINKS, SKILLS, AVAILABILITY } from "@/consts";
 
 const contacts = SOCIAL_LINKS.filter((l) => l.href);
 
@@ -44,6 +44,7 @@ const selectedPubs = (
     <p class="mt-4 text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
       Physician-scientist (MD, PhD) building and evaluating language models and agents for healthcare. I created AATM, an open-source library that turns clinical text into coded, standard data, and contributed to OpenAI's HealthBench as a physician. My work draws on years of practice as a family doctor.
     </p>
+    <p class="mt-3 text-zinc-600 dark:text-zinc-300">{AVAILABILITY}</p>
     <p class="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
       <a href="/about" class="text-blue-600 hover:underline dark:text-blue-400">
         More about me →

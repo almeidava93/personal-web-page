@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { AVAILABILITY } from "@/consts";
 
 interface Entry {
   role: string;
@@ -120,6 +121,7 @@ const sections: { label: string; entries: Entry[] }[] = [
     <p>
       Physician-scientist (MD, PhD) building and evaluating language models and agents for healthcare. I created AATM, an open-source library that turns clinical text into coded, standard data, and contributed to OpenAI's HealthBench as a physician. My work draws on years of practice as a family doctor.
     </p>
+    <p>{AVAILABILITY}</p>
   </div>
 
   {

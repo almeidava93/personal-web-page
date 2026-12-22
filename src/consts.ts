@@ -9,6 +9,10 @@ export const SITE = {
   lang: "en",
 } as const;
 
+// Location and role interests, shown on the home and About pages.
+export const AVAILABILITY =
+  "Based in São Paulo, Brazil, and open to relocation. Interested in research scientist and applied AI roles in healthcare.";
+
 // Primary navigation (order matters).
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
