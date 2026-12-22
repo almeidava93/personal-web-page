@@ -13,6 +13,7 @@ venue: "NeurIPS GenAI4Health 2026 — The Third Workshop on GenAI for Health: Ag
 year: 2026
 month: 10
 type: "poster"
+topic: "ai"
 featured: true
 url: "https://openreview.net/forum?id=O6mSKVqoDb"
 pdf: "https://openreview.net/pdf?id=O6mSKVqoDb"

@@ -9,7 +9,7 @@ interface Entry {
   link?: { label: string; url: string };
 }
 
-// Work experience — order as provided.
+// Work experience — most recent first, by end date.
 const work: Entry[] = [
   {
     role: "Creator & maintainer — Any-to-Any Terminology Mapping (AATM)",
@@ -57,20 +57,20 @@ const work: Entry[] = [
     ],
   },
   {
-    role: "Family Medicine Residency Preceptor",
-    org: "University of São Paulo",
-    period: "Mar 2019 – Mar 2020",
-    points: [
-      "Contributed to family doctors' training through lectures, clinical supervision, curriculum planning, and as a research advisor.",
-    ],
-  },
-  {
     role: "Family Doctor & Technical Lead",
     org: "Amparo Saúde",
     period: "Mar 2020 – Aug 2021",
     points: [
       "Clinical practice as a family doctor. Led and served as a technical reference for healthcare professionals of a private primary care center.",
       "Contributed to the digital product team in developing the EHR and a system for automated patient coordination, enhancing longitudinal care.",
+    ],
+  },
+  {
+    role: "Family Medicine Residency Preceptor",
+    org: "University of São Paulo",
+    period: "Mar 2019 – Mar 2020",
+    points: [
+      "Contributed to family doctors' training through lectures, clinical supervision, curriculum planning, and as a research advisor.",
     ],
   },
 ];
@@ -80,7 +80,7 @@ const education: Entry[] = [
   {
     role: "Doctor of Philosophy — Artificial Intelligence and Healthcare",
     org: "University of São Paulo",
-    period: "Aug 2022 – Aug 2026 (defense scheduled)",
+    period: "Aug 2022 – Aug 2026",
     points: [
       "Research focused on medical coding automation with deep learning. Explored information retrieval algorithms, LLM orchestration, and benchmarking. Experience with every experimental step — from data collection, annotation, and analysis to model training, evaluation, and reporting. Led international collaborations. Led to three publications, including one presented at the NeurIPS 2025 GenAI4Health workshop.",
     ],
@@ -118,7 +118,7 @@ const sections: { label: string; entries: Entry[] }[] = [
 
   <div class="prose prose-zinc mt-6 max-w-none dark:prose-invert">
     <p>
-      MD, PhD. I like to do research at the intersection of AI and healthcare. This is my corner of the web for up-to-date information about my work, research projects, publications, and writing.
+      Physician-scientist (MD, PhD) building and evaluating language models and agents for healthcare. I created AATM, an open-source library that turns clinical text into coded, standard data, and contributed to OpenAI's HealthBench as a physician. My work draws on years of practice as a family doctor.
     </p>
   </div>
 

@@ -16,6 +16,7 @@ venue: "arXiv preprint arXiv:2603.26510 [cs.CL]"
 year: 2026
 month: 3
 type: "preprint"
+topic: "ai"
 doi: "10.48550/arXiv.2603.26510"
 url: "https://arxiv.org/abs/2603.26510"
 featured: true

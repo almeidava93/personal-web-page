@@ -12,6 +12,7 @@ venue: "NeurIPS GenAI4Health 2025 — The Second Workshop on GenAI for Health: P
 year: 2025
 month: 10
 type: "poster"
+topic: "ai"
 url: "https://openreview.net/forum?id=Kl7KZwJFEG"
 bibtex: |
   @inproceedings{almeida2025large,

@@ -56,6 +56,8 @@ const publications = defineCollection({
         "editorial",
       ])
       .default("paper"),
+    // AI work is listed first in the home page selection.
+    topic: z.enum(["ai", "clinical"]).default("clinical"),
     featured: z.boolean().default(false),
     doi: z.string().optional(),
     pdf: z.string().url().optional(),

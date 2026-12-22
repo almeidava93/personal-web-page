@@ -16,11 +16,15 @@ links:
   - { label: "Demo video", url: "https://www.youtube.com/watch?v=vZOHQUEYVy8" }
 ---
 
-## What it does
+## The problem
 
 During a medical encounter, a lot of clinically relevant information is spoken but
 never makes it into the patient's record — and sometimes what is said directly
-contradicts what the record already holds. **EHR & Transcript Consolidation Service**
+contradicts what the record already holds.
+
+## What it does
+
+**EHR & Transcript Consolidation Service**
 watches a clinical conversation as it streams in and, chunk by chunk, compares what is
 being said against the patient's existing Electronic Health Record (EHR).
 
@@ -63,6 +67,15 @@ as a conversation unfolds:
 This design keeps the per-call payload minimal while preserving the full conversational
 context on the server.
 
+## Key decisions
+
+- **Suggest, don't overwrite.** The agent proposes specific edits and leaves the record
+  unchanged, so a clinician can review each one.
+- **Structured output.** Notifications follow a fixed schema, which lets the interface
+  show them and link each edit to a field in the record.
+- **Traceable behaviour.** Every agent run is stored as traces and spans, so an
+  unexpected suggestion can be investigated.
+
 ## Tech stack
 
 | Layer | Technology |
@@ -71,8 +84,9 @@ context on the server.
 | Frontend | Next.js 15 (App Router) · Node 22 |
 | Session store | Redis |
 | Observability | MySQL 8.4 (traces & spans) |
+| CI/CD | GitHub Actions · pytest · ruff · mypy |
 | Packaging | Docker · multi-stage builds |
-| Orchestration | Kubernetes (local via minikube) · HPA autoscaling |
+| Orchestration | Kubernetes (minikube and GKE Autopilot) · HPA autoscaling |
 
 ## Deployment
 
@@ -86,7 +100,8 @@ docker compose -f compose.yaml -f compose.dev.yaml up --build
 For a cluster, the repository ships Kubernetes manifests for every component —
 Deployments, Services, a HorizontalPodAutoscaler on the API (1–5 replicas), a
 `wait-for-mysql` init container, health probes on `/health`, and a persistent volume
-for MySQL — deployable locally on minikube.
+for MySQL. They run locally on minikube, and a GitHub Actions pipeline deploys them to
+Google Kubernetes Engine (GKE Autopilot).
 
 A short demo of the system reconciling a fictional encounter against a patient's EHR
 summary is available in the [demo video](https://www.youtube.com/watch?v=vZOHQUEYVy8),

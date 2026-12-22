@@ -16,6 +16,8 @@ for (const pub of pubs) {
 }
 const years = [...byYear.keys()].sort((a, b) => b - a);
 
+const isMe = (author: string) => author === "Vinicius Anjos de Almeida";
+
 const typeLabels: Record<string, string> = {
   paper: "Paper",
   preprint: "Preprint",
@@ -117,7 +119,9 @@ const legendTypes = TYPE_ORDER.filter((t) => typeCounts.has(t));
                       {pub.data.title}
                     </p>
                     <p class="text-sm text-zinc-600 dark:text-zinc-300">
-                      {pub.data.authors.join(", ")}
+                      {pub.data.authors.map((author, i) => (
+                        <Fragment>{i > 0 && ", "}{isMe(author) ? <strong class="font-semibold text-zinc-900 dark:text-zinc-100">{author}</strong> : author}</Fragment>
+                      ))}
                     </p>
                     <p class="text-sm text-zinc-500 dark:text-zinc-400">
                       <span

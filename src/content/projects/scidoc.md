@@ -20,6 +20,12 @@ links:
 needs no SciDoc account, and works offline except for reference lookups, AI providers
 and first-time downloads.
 
+## The problem
+
+Writing a paper often means moving between a word processor, a reference manager, an AI
+chat and a LaTeX template, then reformatting for each journal. SciDoc keeps that work in
+one place, without sending the manuscript to a hosted editor.
+
 ## What it does
 
 - **Writing** — numbered sections, equations, tables with merged cells, figures with
@@ -37,6 +43,17 @@ and first-time downloads.
   reference document, a LaTeX template and a citation style.
 
 A portable `.scidoc` file holds the manuscript, figures, references and history together.
+
+## Key decisions
+
+- **Local first.** The app and its server run on the author's computer, and drafts are
+  stored there.
+- **The author stays in control.** The AI proposes changes as suggestions and never
+  edits the manuscript silently.
+- **Structure over formatting.** Numbering and cross-references come from the document's
+  structure, so one manuscript can be exported to several journal formats.
+- **Established tools underneath.** Git keeps the history, Pandoc and Tectonic produce the
+  exports, and Yjs keeps two open windows in sync.
 
 ## Privacy
 
