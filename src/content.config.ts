@@ -28,6 +28,8 @@ const projects = defineCollection({
       status: z.enum(["ongoing", "completed", "paused"]).default("ongoing"),
       tags: z.array(z.string()).default([]),
       featured: z.boolean().default(false),
+      // Lower numbers come first; projects without one follow, newest first.
+      order: z.number().default(Infinity),
       links: z
         .array(z.object({ label: z.string(), url: z.string().url() }))
         .default([]),

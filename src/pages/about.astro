@@ -7,7 +7,7 @@ interface Entry {
   org: string;
   period: string;
   points?: string[];
-  link?: { label: string; url: string };
+  links?: { label: string; url: string }[];
 }
 
 // Work experience — most recent first, by end date.
@@ -19,10 +19,12 @@ const work: Entry[] = [
     points: [
       "Building an open-source Python library that turns clinical text into coded, standard data: it extracts clinical information with LLMs, codes it with the OMOP standard vocabularies, and writes OMOP Common Data Model tables traceable to the source text. Project funded by Precision Data.",
     ],
-    link: {
-      label: "precisiondata.github.io/aatm",
-      url: "https://precisiondata.github.io/aatm/",
-    },
+    links: [
+      {
+        label: "precisiondata.github.io/aatm",
+        url: "https://precisiondata.github.io/aatm/",
+      },
+    ],
   },
   {
     role: "Research Scientist",
@@ -84,6 +86,17 @@ const education: Entry[] = [
     period: "Aug 2022 – Aug 2026",
     points: [
       "Research focused on medical coding automation with deep learning. Explored information retrieval algorithms, LLM orchestration, and benchmarking. Experience with every experimental step — from data collection, annotation, and analysis to model training, evaluation, and reporting. Led international collaborations. Led to three publications, including one presented at the NeurIPS 2025 GenAI4Health workshop.",
+      "Thesis: Medical coding automation using the International Classification of Primary Care. It includes a benchmark of 33 LLMs as medical code selectors.",
+    ],
+    links: [
+      {
+        label: "Thesis",
+        url: "https://doi.org/10.11606/T.5.2026.tde-10122026-163648",
+      },
+      {
+        label: "Defense slides (in Portuguese)",
+        url: "https://almeidava93.github.io/thesis_defense_slide_deck/",
+      },
     ],
   },
   {
@@ -112,7 +125,7 @@ const sections: { label: string; entries: Entry[] }[] = [
 ];
 ---
 
-<BaseLayout title="About" description="About Vinicius Almeida — work experience and education.">
+<BaseLayout title="About" description="Work experience and education of Vinicius Almeida, MD, PhD: clinical language models, medical coding, LLM agents and family medicine.">
   <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
     About
   </h1>
@@ -151,16 +164,18 @@ const sections: { label: string; entries: Entry[] }[] = [
                   ))}
                 </div>
               )}
-              {entry.link && (
-                <p class="mt-2 text-sm">
-                  <a
-                    href={entry.link.url}
-                    target="_blank"
-                    rel="noopener"
-                    class="text-blue-600 hover:underline dark:text-blue-400"
-                  >
-                    {entry.link.label} ↗
-                  </a>
+              {entry.links && (
+                <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {entry.links.map((link) => (
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener"
+                      class="text-blue-600 hover:underline dark:text-blue-400"
+                    >
+                      {link.label} ↗
+                    </a>
+                  ))}
                 </p>
               )}
             </div>

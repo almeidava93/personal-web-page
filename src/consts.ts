@@ -3,7 +3,7 @@
 export const SITE = {
   title: "Vinicius Almeida",
   description:
-    "Personal website of Vinicius Almeida — research projects, publications, and writing.",
+    "Vinicius Almeida, MD, PhD. Physician-scientist building and evaluating language models and agents for healthcare. Creator of AATM.",
   author: "Vinicius Almeida",
   url: "https://valmeida.com",
   lang: "en",

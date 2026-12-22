@@ -10,6 +10,7 @@ tags:
   - "TypeScript"
   - "Electron"
 featured: true
+order: 3
 links:
   - { label: "GitHub", url: "https://github.com/almeidava93/scidoc" }
   - { label: "Download", url: "https://github.com/almeidava93/scidoc/releases" }

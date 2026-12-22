@@ -14,7 +14,11 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft))
   .slice(0, 3);
 
 const featured = (await getCollection("projects", ({ data }) => data.featured))
-  .sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf())
+  .sort((a, b) =>
+    a.data.order === b.data.order
+      ? b.data.startDate.valueOf() - a.data.startDate.valueOf()
+      : a.data.order - b.data.order,
+  )
   .slice(0, 3);
 
 const selectedPubs = (

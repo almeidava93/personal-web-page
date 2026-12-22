@@ -13,6 +13,7 @@ tags:
   - "LLM agents"
   - "Python"
 featured: true
+order: 1
 links:
   - { label: "Documentation", url: "https://precisiondata.github.io/aatm/" }
   - { label: "GitHub", url: "https://github.com/precisiondata/aatm" }
@@ -26,59 +27,17 @@ open-source project developed with the support of **Precision Data**.
 
 Most clinical detail is written as free text, and local codes differ between hospitals.
 Turning either into data that can be shared and analysed usually means slow, manual
-review: reading the text, searching a vocabulary of millions of names, and choosing a
-code whose meaning depends on the context.
+review, because the right code often depends on the context.
 
 ## What it does
 
-AATM began as a framework for mapping expressions to standard medical terminologies. It
-now covers the whole path from clinical text to coded, standard data:
-
 - **Clinical information extraction** — finds conditions, drugs, devices, lab results,
-  scores and dates in free-text notes, along with their details.
+  scores and dates in free-text notes.
 - **Medical coding** — codes clinical expressions, in any language, to standard concepts
   such as those in SNOMED CT, LOINC and RxNorm.
 - **Notes to OMOP CDM tables** — combines both, end to end, and writes
   [OMOP CDM](https://ohdsi.github.io/CommonDataModel/cdm55.html) tables ready to load
   and analyse.
-
-Coding builds on the [OMOP vocabularies](https://athena.ohdsi.org/search-terms/start), a
-large, community-driven effort that connects health terminologies worldwide through
-**standard concepts**. Once an expression is linked to a standard concept, it is also
-linked to the other terminologies connected to that concept.
-
-## How it works
-
-### Extraction
-
-An LLM reads each note guided by **entity definitions**: YAML files that describe what to
-look for. A mention is kept only if its exact text is found in the note. AATM includes
-eight predefined definitions, accepts custom ones, and works with hosted or local models.
-
-### Coding
-
-- **Translation** *(optional)* — translates the source expression before searching.
-- **Retrieval** — finds candidates by semantic search over about 2.5 million concept
-  names and synonyms.
-- **Selection** — picks the concept using the closest match, an LLM, a decision model,
-  or an **agent** that searches the vocabularies with tools and reads the note's context.
-
-### OMOP tables
-
-The pipeline fills `condition_occurrence`, `drug_exposure`, `device_exposure`,
-`measurement` and `observation`. Every row keeps the text span it came from, and whatever
-could not be filled is reported with a reason. For large datasets, runs can be resumed,
-split across machines, and sent through providers' cheaper batch APIs, with a dry run to
-estimate cost and time first.
-
-## Key decisions
-
-- **Evidence before fluency.** The model must point to the exact words in the note, so
-  unsupported mentions are rejected instead of reaching the tables.
-- **Codes are checked, not trusted.** Every concept is verified against the vocabulary
-  as standard, valid and in the right domain.
-- **Search as a tool.** Closest-match search fails on abbreviations and ambiguous names,
-  so an agent can search, look up codes, follow the hierarchy and use the context.
 
 ## Results
 
@@ -94,41 +53,38 @@ estimate cost and time first.
   codes (1.4 against 5.8 per run over 207 notes) but cost about 11 times as much. Prompt
   tuning mattered more than the choice of pipeline.
 
-## Using it
+## Key decisions
 
-AATM is a Python package with a command-line interface:
+- **Evidence before fluency.** The model must point to the exact words in the note, so
+  unsupported mentions are rejected instead of reaching the tables.
+- **Codes are checked, not trusted.** Every concept is verified against the vocabulary
+  as standard, valid and in the right domain.
+- **Search as a tool.** Closest-match search fails on abbreviations and ambiguous names,
+  so an agent can search, look up codes, follow the hierarchy and use the context.
+
+## How it works
+
+1. **Extract.** An LLM reads each note, guided by YAML files that describe what to look
+   for. Hosted and local models are supported.
+2. **Code.** Semantic search over about 2.5 million concept names and synonyms finds
+   candidates. The closest match, an LLM, a decision model or an agent then selects one.
+3. **Build tables.** Every row keeps the text span it came from, and whatever could not be
+   filled is reported with a reason. Large runs can be resumed, split across machines and
+   sent through cheaper batch APIs.
+
+## Using it
 
 ```bash
 pip install aatm
-```
 
-The OMOP vocabularies have their own licences, so they are requested separately from
-[Athena](https://athena.ohdsi.org/vocabulary/list). `aatm init` then builds the local
-vocabulary database and search index:
-
-```bash
-aatm init --vocab-zip "https://athena.ohdsi.org/api/v1/vocabularies/zip/<bundle-id>"
-```
-
-From there, one command goes from notes to OMOP tables:
-
-```bash
 aatm omop run notes.parquet output/ \
   --definitions condition_occurrence --definitions drug_exposure \
   --model openai/gpt-5-mini --coder agent --cache
 ```
 
-Terms can also be coded on their own, here from an OMOP-style `SOURCE_TO_CONCEPT_MAP` CSV:
-
-```bash
-aatm map \
-  --input-file source_to_concept_map.csv \
-  --output-dir output \
-  --selector-id gpt-5-mini
-```
-
-The same features are available from Python, and coding is also available through a REST
-API (`aatm serve`).
+The OMOP vocabularies have their own licences and are downloaded separately. The
+[setup guide](https://precisiondata.github.io/aatm/latest/getting-started/setup/) explains
+how.
 
 ## In development
 

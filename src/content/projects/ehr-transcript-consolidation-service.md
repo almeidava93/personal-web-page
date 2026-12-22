@@ -11,6 +11,7 @@ tags:
   - "Next.js"
   - "Kubernetes"
 featured: true
+order: 2
 links:
   - { label: "GitHub", url: "https://github.com/almeidava93/ehr-transcript-consolidation-service" }
   - { label: "Demo video", url: "https://www.youtube.com/watch?v=vZOHQUEYVy8" }

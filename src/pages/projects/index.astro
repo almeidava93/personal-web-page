@@ -5,15 +5,16 @@ import FormattedDate from "@/components/FormattedDate.astro";
 import TagList from "@/components/TagList.astro";
 
 const projects = (await getCollection("projects")).sort((a, b) => {
-  // Ongoing first, then by start date descending.
+  // Ongoing first, then by explicit order, then by start date descending.
   const rank = (s: string) => (s === "ongoing" ? 0 : s === "paused" ? 1 : 2);
   const byStatus = rank(a.data.status) - rank(b.data.status);
   if (byStatus !== 0) return byStatus;
+  if (a.data.order !== b.data.order) return a.data.order - b.data.order;
   return b.data.startDate.valueOf() - a.data.startDate.valueOf();
 });
 ---
 
-<BaseLayout title="Projects" description="Projects by Vinicius Almeida.">
+<BaseLayout title="Projects" description="Open-source projects by Vinicius Almeida: AATM for medical coding with LLMs, a clinical conversation and EHR agent, and the SciDoc manuscript editor.">
   <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
     Projects
   </h1>
